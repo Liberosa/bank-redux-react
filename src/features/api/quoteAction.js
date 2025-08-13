@@ -1,13 +1,7 @@
-export const PUTE_QUOTE = 'PUT_QUOTE';
-
-export const putQuote = (quote) => ({
-    type: PUTE_QUOTE,
-    payload: quote,
-});
-
+import {putQuote} from "../quote/quoteSlice.js";
 export const fetchQuote = () => {
     return dispatch => {
-        dispatch(putQuote('Pew pew pew'));
+        dispatch(putQuote('Pending quote...'));
         fetch('https://api.gameofthronesquotes.xyz/v1/random')
             .then(response => response.json())
             .then(data => dispatch(putQuote(data.sentence)))
